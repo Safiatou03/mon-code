@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="#" content="#" initial-scale="1.0"/>
+    <title>Paiement-Maoutique</title>
+    <link rel="stylesheet" href="checkout.CSS"/>
+</head>
+<body>
+    <header>
+        <div><strong>MaBoutique</strong></div>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="boutique.html">Boutique</a>
+            <a href="panier.html">Panier</a>
+            <a href="login.html">Connexion</a>
+        </nav>
+    </header>
+    <div class="contenaire">
+        <h2>Paiement</h2>
+        <table id="table-panier">
+            <thead>
+                <tr><th>Produit</th><th>Quantité</th><th>Prix</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <h3>Total:<span id="total"></span>FCFA</h3>
+        <form id="form-paiement">
+            <h3>Informations de livraison</h3>
+            <input type="text" id="nom" placeholder="Nom complet" required>
+            <input type="text" id="adresse" placeholder="Adresse de Livraison" required>
+            <input type="text" id="telephone" placeholder="Numéro de telephone" required>
+            <select id="paiement" required>
+                <option value="">Mode de paiement</option>
+                <option> carte bancaire</option>
+                <option>Mobile Money</option>
+                <option>Paiement à la livraison</option>
+            </select>
+            <button type="submit" class="btn">Valider le paiement</button>
+        </form>
+    </div>
+    <footer>MaBoutique-Tous droits réservés</footer>
+    <script>
+        const panier=JSON.parse(localStorage.getItem("panier"))||[];
+        const tbody=document.querySelector("#table-paniertbody");
+        const totalElement=document.getElementById("total");
+        let total=0;
+        panier.forEach(item=>{total+=item.prix*item.quantite;
+            const row=document.createElement("tr");
+            row.innerHTML='<td>${item.nom}</td><td>${item.quantite}</td><td>${item.prix*item.quantite}FCFA</td>';
+            tbody.appendChild(row);
+        });
+        totalElement.textContent=total;
+        document.getElementByid("form-paiement").addEventListener("submit",(e)=>{
+            e.preventDefault();
+            alert("Commande confirmée!Merci pour votre achat");
+            localStorage.removeItem("panier");
+            window.location.href="index.html";
+        })
+    </script>
+</body>
+</html>

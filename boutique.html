@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8"/>
+        <title>Boutique-MaBoutique</title>
+        <link rel="stylesheet" href="boutique.CSS"/>
+    </head>
+    <body>
+        <header>
+            <div><strong>MaBoutique</strong></div>
+            <nav>
+                <a href="index.html">Accueil</a>
+                <a href="boutique.html">Boutique</a>
+                <a href="panier.html">Panier</a>
+                <a href="#">Contact</a>
+            </nav>
+        </header>
+        <div class="contenaire">
+            <h2>Tous nos produits</h2>
+            <div class="product">
+                <div class="card">
+                    <img src="#" alt="prroduit">
+                    <p>Ordinateur portable</p>
+                    <p><strong>300 000 FCFA</strong></p>
+                    <button class="btn">Ajouter au panier</button>
+                </div>
+                    <div class="card">
+                        <img src="#" alt="produit">
+                        <p>Téléphone</p>
+                        <p><strong>150 000 FCFA</strong></p>
+                        <button class="btn">Ajouter au panier</button>
+                    </div>
+                    <div class="card">
+                        <img src="Sac.jpeg" alt="produit">
+                        <p>Sac</p>
+                        <p><strong>20 000FCFA</strong></p>
+                        <button class="btn">Ajouter au panier</button>
+                    </div>
+                    <div class="card">
+                        <img src="chaussure.jpeg" alt="produit">
+                        <p>chaussures</p>
+                        <p><strong>35 000 FCFA</strong></p>
+                        <button class="btn">Ajouter au panier</button>
+                    </div>
+            </div>
+        </div>
+    <footer>MaBoutique-Tous droits réservés</footer>
+    <script>
+        //---Liste des produits disponibles---
+        const produits=[
+            {id:1,nom:"Ordinateur portable",prix:300000},
+            {id:2,nom:"Téléphone",prix:200000},
+            {id:3,nom:"Sac",prix:25000},
+            {id:4,nom:"Chaussures",prix:40000},
+        ];
+        //---Fonction pour afficher les produits---
+        const afficherProduits=()=>{
+        const list=
+        document.getElementById("product-list");
+        list.innerHTML="";
+        produits.forEach((produit)=>{
+            const card=document.createElement("div");
+            card.className="card";
+            card.innerHTML='<img src="#" alt="${produit.nom}"> <p>${produit.nom}</p> <p><strong>${produit.prix}FCFA</strong></p> <button class="btn" onclick="ajouterAuPanier(${produit.id})">Ajouter au panier </button>';
+            listappendchild(card);
+        });
+        };
+        //---Ajouter un produit au panier---
+        const ajouterAuPanier=(id)=>{
+            const produit=produits.find(p=>p.id===id);
+            let panier=JSON.parse(localStorage.getItem("panier"))||[];
+            //verifie si le produit existe déjà
+            const existant=panier.find(item=>item.id===produit.id);
+            if(existant){
+                existant.quantite+=1;
+            }else{
+                panier.push({...produit,quantite:1});
+            }
+            //Sauvegarde le panier
+            localStorage.setItem("panier",JSON.stringify(panier));
+            alert('${produit.nom} a été ajouté au panier');
+        };
+        afficherProduits();
+    </script>
+    </body>
+</html>

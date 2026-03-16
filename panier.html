@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Panier-MaBoutique</title>
+    <link rel="stylesheet" href="panier.CSS"/>
+</head>
+<body>
+    <header>
+        <div><strong>MaBoutique</strong></div>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="boutique.html">Boutique</a>
+            <a href="panier.html">Panier</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+    <div class="contenaire">
+        <h2>Votre panier</h2>
+        <table id="cart-table">
+            <thead>
+                <tr>
+                    <th>Produit</th>
+                    <th>Prix</th>
+                    <th>Quantité</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="cart-body">
+                <!--Produit ajoutés dynamiquement-->
+            </tbody>
+        </table>
+        <div class="Total">Total:<span id="cart-total">0</span>FCFA</div>
+        <button class="btn" onclick="viderPanier()">Vider le panier</button>
+    </div>
+<footer>MaBoutique-Tous droits réservés</footer>
+<script>
+    //charger le panier depuis localStorage
+    let panier=JSON.parse(localStorage.getItem("panier"))||[];
+    const afficherPanier=()=>{
+        const tbody=document.getElementByid("cart-body");
+        const totalEl=document.getElementByid("cart-total");
+        tbody.innerHTML="";
+        let total=0;
+        panier.forEach((item,index)=>{
+            const tr=document.createElement("tr");
+            tr.innerHTML='<td>${item.nom}</td><td>${item.prix}FCFA</td><td>${item.quantite}</td><td>${item.prix*item.quantite}FCFA</td><td><button class="btn btn-danger">onclick="supprimerProduit(${index})">X</button></td>';
+            tbody.appendChild(tr);
+            total+=item.prix*item.quantite;
+        } );
+        totalEl.textContent=total;
+    };
+    const supprimerProduit=(index)=>{
+        pnier.splice(index,1);
+        localStorage.setItem("panier",JSON.stringify(panier));
+        afficherPanier();
+    };
+    const viderPanier=()=>{
+        localStorage.removeItem("panier");
+        panier=[];
+        afficherPanier();
+    };
+    afficherPanier();
+</script>
+</body>
+</html>

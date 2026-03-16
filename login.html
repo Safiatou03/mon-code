@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="#" content="width=device-width,initial-scale=1.0">
+        <title>Connexion-MaBoutique</title>
+        <link rel="stylesheet" href="login.CSS"/>
+    </head>
+    <body>
+        <header>
+            <div><strong>MaBoutique</strong></div>
+            <nav>
+                <a href="index.html">Accueil</a>
+                <a href="boutique.html">Boutique</a>
+                <a href="panier.html">Panier</a>
+                <a href="login.html">Connexion</a>
+            </nav>
+        </header>
+        <div class="contenaire">
+            <h2>Connexion/Inscription</h2>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Mot de passe" required>
+            <button onclick="inscription()">Créer un compte</button>
+            <button onclick="connexion()">Se connecter</button>
+        </div>
+        <footer>MaBoutique-Tous droits réservés</footer>
+        <script>
+            function inscription(){
+                const email=document.getElementById('email').value;
+                const pass=document.getElementById('password').value;
+                if(!email||!pass)return alert("veuillez remplir tous les champs!");
+                localStorage.setItem("utilisateur",JSON.stringify({email,pass}));
+                alert("compte crée avec succes!");
+            }
+            function connexion(){
+                const email=document.getElementById('email').value;
+                const pass=document.getElementById('password').value;
+                const user=JSON.parse(localStorage.getItem("utilisateur"));
+                if(user&&user.email===email&&user.pass===pass){
+                    alert("Bienvenue"+email+"");
+                    window.location.href="index.html";
+                }else{
+                    alert("Email ou mot de passe incorrect");
+                }
+            }
+        </script>
+    </body>
+</html>
